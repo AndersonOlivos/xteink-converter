@@ -1,0 +1,11 @@
+node_modules/
+dist/
+1440.png
+390.png
+.env.local
+.env
+.env.*
+!.env.example
+.release/
+*.tgz
+public/google*.html
