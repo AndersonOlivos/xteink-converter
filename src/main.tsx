@@ -100,6 +100,21 @@ function App() {
     function follow(e: MouseEvent) {
       const a = (e.target as Element).closest("a");
       if (
+        a?.dataset.model !== undefined &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.shiftKey &&
+        !e.altKey &&
+        e.button === 0
+      ) {
+        I(Number(a.dataset.model));
+        C(false);
+        document
+          .querySelector<HTMLElement>(".reader")
+          ?.focus({ preventScroll: true });
+        return;
+      }
+      if (
         !a ||
         a.origin !== location.origin ||
         a.hash !== "#guide" ||
