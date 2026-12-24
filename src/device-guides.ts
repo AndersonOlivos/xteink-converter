@@ -18,12 +18,6 @@ export function deviceGuide(lang: Lang, i: number, t: string[]) {
     dim = d.w + " × " + d.h,
     ratio = i === 2 ? "2:3" : "3:5";
   const labels = tips[lang].split("|");
-  const title =
-    lang === "en"
-      ? model + " Wallpaper Converter"
-      : lang === "es"
-        ? "Conversor de fondos para " + model
-        : t[38] + " " + d.name;
   const size = dim + " px · " + ratio + " · BMP 24 bit · " + t[34];
   const spec = d.cross ? "" : t[37] + " ";
   const lead =
@@ -52,5 +46,5 @@ export function deviceGuide(lang: Lang, i: number, t: string[]) {
       (i === 3 ? "pro" : "classic") +
       "-pocket-ereader";
   const guide = `<h3>${labels[0]}</h3><p>${spec}<bdi>${size}</bdi></p><p>${labels[i]}</p><a href="#root" data-model="${i - 1}">${labels[7]} · ${model}</a><h3>${labels[5]}</h3><p>${t[46]}</p><h3>${labels[6]}</h3><p>${t[45]}</p><h3>${t[0]} · ${model} · ${t[41]}</h3><p>${t[i === 3 ? 30 : 31]}</p>${d.cross ? "<h3>CrossPoint · sleep.bmp</h3><p>" + t[29] + "</p>" : ""}<p><a rel="noreferrer" target="_blank" href="${src}">${d.cross ? "CrossPoint" : model} ↗</a></p>`;
-  return { title, lead, guide };
+  return { lead, guide };
 }

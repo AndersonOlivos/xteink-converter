@@ -1,3 +1,4 @@
+import { seo } from "./seo";
 import { deviceGuide } from "./device-guides";
 import { translations, languages, names, type Lang } from "./lang";
 import { devices } from "./image";
@@ -25,10 +26,27 @@ export function page(lang: Lang, i: number, origin: string) {
     d = devices[i - 1],
     dir = ["ar", "ur"].includes(lang) ? "rtl" : "ltr";
   const detail = d ? deviceGuide(lang, i, t) : undefined;
+  const copy = seo[lang];
+  const model = d ? "Xteink " + d.name : "Xteink X3, X4, X4 Pro, X4 Classic";
   const title =
-    detail?.title ??
-    (i === 6 ? t[44] : t[38] + (i === 5 ? " · CrossPoint" : ""));
-  const lead = detail?.lead ?? (i === 6 ? t[45] : i === 5 ? t[29] : t[39]);
+    i === 6
+      ? t[44] + " · Xteink"
+      : i === 5
+        ? copy.crossTitle
+        : copy.heading.replace("Xteink", d ? model : "Xteink");
+  const pageTitle =
+    i === 0
+      ? title + " | " + copy.benefit + " · X3 / X4"
+      : d?.cross
+        ? title + " | " + d.w + " × " + d.h + " BMP"
+        : title;
+  const summary =
+    i === 6
+      ? copy.dithering
+      : i === 5
+        ? copy.crossSummary
+        : (d && !d.cross ? t[37] + " " : "") + copy.summary.replace("@", model);
+  const lead = detail?.lead ?? (i === 6 ? t[45] : i === 5 ? t[29] : summary);
   const url = origin + path(lang, i);
   const alt = languages
     .map(
@@ -47,7 +65,7 @@ export function page(lang: Lang, i: number, origin: string) {
     name: title,
     inLanguage: lang,
     url,
-    description: lead,
+    description: summary,
     ...(i
       ? {}
       : {
@@ -56,7 +74,7 @@ export function page(lang: Lang, i: number, origin: string) {
           isAccessibleForFree: true,
         }),
   };
-  const head = `<title>${title} | Xteink Converter</title><meta name="description" content="${lead}"><link rel="canonical" href="${url}">${alt}<link rel="alternate" hreflang="x-default" href="${origin + path("en", i)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${lead}"><meta property="og:image" content="${origin}${base}preview.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify(schema)}</script>`;
+  const head = `<title>${pageTitle}</title><meta name="description" content="${summary}"><link rel="canonical" href="${url}">${alt}<link rel="alternate" hreflang="x-default" href="${origin + path("en", i)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:title" content="${pageTitle}"><meta property="og:description" content="${summary}"><meta property="og:image" content="${origin}${base}preview.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify(schema)}</script>`;
   const guide =
     detail?.guide ??
     (i === 5
